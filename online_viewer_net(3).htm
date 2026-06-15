@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Михайло Тимощук - Резюме</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-dark: #1e293b;
+            --accent-blue: #3b82f6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --badge-bg: rgba(59, 130, 246, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .profile-card {
+            background: var(--card-dark);
+            border-radius: 20px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @media (min-width: 768px) {
+            .profile-card {
+                grid-template-columns: 220px 1fr;
+                align-items: center;
+            }
+        }
+
+        .avatar-container {
+            text-align: center;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-info h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+        }
+
+        .profile-info .title {
+            color: var(--accent-blue);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .contacts {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 500px) {
+            .contacts {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .contact-item:hover {
+            color: var(--accent-blue);
+        }
+
+        .section {
+            background: var(--card-dark);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 60px;
+            height: 2px;
+            background: var(--accent-blue);
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .grid-two-col {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-two-col {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-badge {
+            background: var(--badge-bg);
+            color: #60a5fa;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .lang-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .lang-name {
+            font-weight: 500;
+        }
+
+        .lang-level {
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+        }
+
+        /* Секція Освіта — без фону з горами */
+        .education-card {
+            background: var(--card-dark);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="profile-card">
+            <div class="avatar-container">
+                <!-- Фото видалено -->
+            </div>
+            <div class="profile-info">
+                <h1>Михайло Тимощук</h1>
+                <div class="title">Junior IT Specialist / Програміст-початківець</div>
+                <div class="contacts">
+                    <a href="tel:+420728870449" class="contact-item">📞 +420 728 870 449</a>
+                    <a href="mailto:timoshuk5mika@gmail.com" class="contact-item">✉️ timoshuk5mika@gmail.com</a>
+                    <div class="contact-item">📍 Прага, Чехія</div>
+                </div>
+            </div>
+        </header>
+
+        <section class="section about-text">
+            <h2>Про мене</h2>
+            <p>Працював на пошті два місяці на ролі упорядника, маю досвід у програмуванні після навчання у коледжі Сервер.</p>
+            <p>Володію базовими знаннями об'єктно-орієнтованого програмування (ООП), маю досвід роботи з HTML, а також навички налаштування та конфігурації комп'ютерних систем.</p>
+            <p>Швидко навчаюся, маю аналітичне мислення та велике бажання розвивати кар'єру в сфері IT.</p>
+        </section>
+
+        <div class="grid-two-col">
+            <section class="section">
+                <h2>Навички</h2>
+                <div class="skills-list">
+                    <span class="skill-badge">Стресостійкий</span>
+                    <span class="skill-badge">Алгоритми та логічні задачі</span>
+                    <span class="skill-badge">Основи збирання ПК</span>
+                    <span class="skill-badge">Робота в команді</span>
+                    <span class="skill-badge">Робота з консольними додатками</span>
+                    <span class="skill-badge">Налаштування та конфігурація ОС</span>
+                    <span class="skill-badge">Базове усунення IT-несправностей</span>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Мови</h2>
+                <div class="lang-item"><span class="lang-name">Українська</span><span class="lang-level">Рідна</span></div>
+                <div class="lang-item"><span class="lang-name">Російська</span><span class="lang-level">Вільно</span></div>
+                <div class="lang-item"><span class="lang-name">Чеська</span><span class="lang-level">A2</span></div>
+                <div class="lang-item"><span class="lang-name">Англійська</span><span class="lang-level">A2</span></div>
+            </section>
+        </div>
+
+        <section class="education-card">
+            <h2>Освіта</h2>
+            <p style="color: var(--text-muted); margin-top: 5px; font-size: 1.1rem;">
+                Одеська загальноосвітня школа №4 І-ІІІ ступенів
+            </p>
+            <a href="https://od.vgorode.ua/reference/shkoly/109696-odesskaia-obscheobrazovatelnaia-shkola-4-i-iii-stupenei" 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="school-btn">
+               Відвідати сайт школи ↗
+            </a>
+        </section>
+    </div>
+
+</body>
+</html>
