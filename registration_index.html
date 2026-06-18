@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GREENSHOP - Registration</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="form-wrapper">
+
+    <div class="form-container">
+
+      <div class="form-header">
+        <div class="form-tabs">
+          <a href="#" class="form-tab">Login</a>
+          <span class="form-tab-divider">|</span>
+          <span class="form-tab form-tab--active">Register</span>
+        </div>
+        <p class="form-subtitle">Enter your email and password to register.</p>
+      </div>
+
+      <div class="form-body">
+        <form class="form">
+
+          <div class="form-field">
+            <input type="text" placeholder="Username" class="form-input">
+          </div>
+
+          <div class="form-field">
+            <input type="email" placeholder="Enter your email address" class="form-input">
+          </div>
+
+          <div class="form-field form-field--password">
+            <input type="password" id="password" placeholder="Password" class="form-input">
+            <button type="button" onclick="togglePassword('password', this)" class="eye-btn">
+              <video class="eye-video" loop muted playsinline>
+                <source src="videos/Eye Closed.mp4" type="video/mp4">
+              </video>
+            </button>
+          </div>
+
+          <div class="form-field form-field--password">
+            <input type="password" id="confirm-password" placeholder="Confirm Password" class="form-input">
+            <button type="button" onclick="togglePassword('confirm-password', this)" class="eye-btn">
+              <video class="eye-video" loop muted playsinline>
+                <source src="videos/Eye Closed.mp4" type="video/mp4">
+              </video>
+            </button>
+          </div>
+
+          <button type="submit" class="btn-submit">Register</button>
+
+        </form>
+
+        <div class="divider">
+          <div class="divider-line"></div>
+          <span class="divider-text">Or register with</span>
+          <div class="divider-line"></div>
+        </div>
+
+        <div class="social-buttons">
+          <button class="social-btn">
+            <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" alt="Google" class="social-btn-icon social-btn-icon--google">
+            <span class="social-btn-text">Continue with Google</span>
+          </button>
+          <button class="social-btn">
+            <i class="fa-brands fa-facebook-f social-btn-icon social-btn-icon--facebook"></i>
+            <span class="social-btn-text">Continue with Facebook</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="green-line"></div>
+
+    </div>
+  </div>
+
+  <script>
+    function togglePassword(id, button) {
+      const input = document.getElementById(id);
+      const video = button.querySelector('video');
+      const source = video.querySelector('source');
+
+      if (input.type === "password") {
+        input.type = "text";
+        source.src = "videos/Eye.mp4";
+      } else {
+        input.type = "password";
+        source.src = "videos/Eye Closed.mp4";
+      }
+      video.load();
+      video.play();
+    }
+  </script>
+
+</body>
+</html>
