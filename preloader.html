@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenShop — Прелоадер</title>
+  <link rel="stylesheet" href="стилі/style.css">
+  <style>
+    /* Стилі, специфічні лише для цієї демо-сторінки */
+    .demo-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .demo-page__inner {
+      max-width: 420px;
+    }
+
+    .demo-page__icon {
+      width: 64px;
+      margin: 0 auto 24px;
+    }
+
+    .demo-page__title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #262626;
+      margin-bottom: 12px;
+    }
+
+    .demo-page__text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #6a6a6a;
+      margin-bottom: 28px;
+    }
+
+    .demo-page__btn {
+      display: inline-flex;
+      background-color: #4CAF50;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 14px 30px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== ПРЕЛОАДЕР (керується JavaScript, скрипти/preloader.js) ===================== -->
+  <div class="preloader" id="preloader" data-duration="2500">
+    <img class="preloader__logo" src="картинки/logo.png" alt="GreenShop">
+    <div class="preloader__spinner"></div>
+    <p class="preloader__text">Завантаження <span class="preloader__percent">0%</span></p>
+  </div>
+
+  <!-- ===================== КОНТЕНТ, ЩО З'ЯВЛЯЄТЬСЯ ПІСЛЯ ПРЕЛОАДЕРА ===================== -->
+  <main class="demo-page page-reveal">
+    <div class="demo-page__inner">
+      <img class="demo-page__icon" src="картинки/logo.png" alt="GreenShop">
+      <h1 class="demo-page__title">Сторінку завантажено!</h1>
+      <p class="demo-page__text">Це демонстраційна сторінка: прелоадер зверху з'являється одразу при завантаженні. JavaScript (скрипти/preloader.js) рахує прогрес від 0% до 100%, а коли рахунок доходить до кінця — ховає прелоадер і плавно показує цей контент.</p>
+      <a class="demo-page__btn" href="index.html">На головну</a>
+    </div>
+  </main>
+
+  <script src="скрипти/preloader.js"></script>
+
+</body>
+</html>

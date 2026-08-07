@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenShop — Головна</title>
+  <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header">
+    <div class="container">
+      <div class="header__inner">
+
+        <div class="logo">
+          <a class="logo__link" href="">
+            <img class="logo__img" src="image/logo-vecror.png" alt="Логотип GreenShop">
+            <p>greenshop</p>
+          </a>
+        </div>
+          <nav class="nav">
+            <ul class="nav__list">
+              <li class="nav__item nav__item--active">
+                <a href="index.html">Home</a>
+              </li>
+              <li class="nav__item">
+                <a href="#">Shop</a>
+              </li>
+              <li class="nav__item">
+                <a href="#">Plant Care</a>
+              </li>
+              <li class="nav__item">
+                <a href="#">Blogs</a>
+              </li>
+            </ul>
+          </nav>
+          <div class="header__right">
+            <button class="icon-btn" type="button" aria-label="Пошук">
+              <span class="icon icon--search" aria-hidden="true"></span>
+            </button>
+            <button class="icon-btn icon-btn--cart" type="button" id="cartButton" aria-label="Кошик">
+              <span class="icon icon--cart" aria-hidden="true"></span>
+              <span class="icon-btn__badge" id="cartBadge">0</span>
+            </button>
+            <a class="btn-login" href="registration.html">
+              <img src="/image/Logout.png" />
+              <p>Login</p>
+            </a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== HERO / ПЕРШИЙ РОЗДІЛ ===================== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero__inner">
+
+        <div class="hero__content">
+          <p class="hero__eyebrow">Welcome to GreenShop</p>
+          <h1 class="hero__title">Let's make a better <span>planet</span>
+          </h1>
+          <p class="hero__text">We are an online plant shop offering a wide range of cheap and trendy plants. Use our plants to create an unique Urban Jungle. Order your favorite plants!</p>
+          <a class="btn-shop" href="#products">Shop Now</a>
+        </div>
+        <div class="hero__image">
+          <img src="image/main-baner-plant.png" alt="Кімнатні рослини у вазонах">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRODUCTS / КАТАЛОГ ===================== -->
+  <section class="products" id="products">
+    <div class="container">
+
+      <div class="products__layout">
+
+        <!-- ===== Сайдбар: чекбокси, ціновий діапазон, банер ===== -->
+        <aside class="sidebar reveal">
+
+          <div class="sidebar__block">
+            <h3 class="sidebar__title">Categories</h3>
+            <ul class="checkbox-list">
+              <li><label class="custom-checkbox"><input type="checkbox" checked><span class="checkbox-box"></span><span class="custom-checkbox__label">House Plants</span><span class="custom-checkbox__count">(33)</span></label></li>
+              <li><label class="custom-checkbox"><input type="checkbox"><span class="checkbox-box"></span><span class="custom-checkbox__label">Potter Plants</span><span class="custom-checkbox__count">(12)</span></label></li>
+              <li><label class="custom-checkbox"><input type="checkbox"><span class="checkbox-box"></span><span class="custom-checkbox__label">Seeds</span><span class="custom-checkbox__count">(65)</span></label></li>
+              <li><label class="custom-checkbox"><input type="checkbox"><span class="checkbox-box"></span><span class="custom-checkbox__label">Small Plants</span><span class="custom-checkbox__count">(39)</span></label></li>
+              <li><label class="custom-checkbox"><input type="checkbox"><span class="checkbox-box"></span><span class="custom-checkbox__label">Big Plants</span><span class="custom-checkbox__count">(23)</span></label></li>
+              <li><label class="custom-checkbox"><input type="checkbox"><span class="checkbox-box"></span><span class="custom-checkbox__label">Succulents</span><span class="custom-checkbox__count">(17)</span></label></li>
+              <li><label class="custom-checkbox"><input type="checkbox"><span class="checkbox-box"></span><span class="custom-checkbox__label">Trerrariums</span><span class="custom-checkbox__count">(19)</span></label></li>
+              <li><label class="custom-checkbox"><input type="checkbox"><span class="checkbox-box"></span><span class="custom-checkbox__label">Gardening</span><span class="custom-checkbox__count">(13)</span></label></li>
+              <li><label class="custom-checkbox"><input type="checkbox"><span class="checkbox-box"></span><span class="custom-checkbox__label">Accessories</span><span class="custom-checkbox__count">(18)</span></label></li>
+            </ul>
+          </div>
+
+          <div class="sidebar__block">
+            <h3 class="sidebar__title">Price Range</h3>
+            <div class="price-slider" id="priceSlider" data-min="39" data-max="1230">
+              <div class="price-slider__track">
+                <div class="price-slider__range" id="priceSliderRange"></div>
+              </div>
+              <input type="range" class="price-slider__input" id="priceMin" min="39" max="1230" value="39" step="1" aria-label="Мінімальна ціна">
+              <input type="range" class="price-slider__input" id="priceMax" min="39" max="1230" value="1230" step="1" aria-label="Максимальна ціна">
+            </div>
+            <p class="price-slider__value">Price: <span id="priceValueMin">$39</span> - <span id="priceValueMax">$1230</span></p>
+            <button class="btn-filter" type="button" id="filterButton">Filter</button>
+          </div>
+
+          <div class="sidebar__block">
+            <h3 class="sidebar__title">Size</h3>
+            <ul class="checkbox-list">
+              <li><label class="custom-checkbox"><input type="checkbox"><span class="checkbox-box"></span><span class="custom-checkbox__label">Small</span><span class="custom-checkbox__count">(119)</span></label></li>
+              <li><label class="custom-checkbox"><input type="checkbox"><span class="checkbox-box"></span><span class="custom-checkbox__label">Medium</span><span class="custom-checkbox__count">(86)</span></label></li>
+              <li><label class="custom-checkbox"><input type="checkbox"><span class="checkbox-box"></span><span class="custom-checkbox__label">Large</span><span class="custom-checkbox__count">(78)</span></label></li>
+            </ul>
+          </div>
+          
+          <div class="sidebar__banner">
+            <a class="sidebar-super-sale" href="#products">
+              <img src="image/Super Sale Banner.png" alt="Super Sale — знижки до 75%">
+            </a>
+          </div>
+
+        </aside>
+
+        <!-- ===== Каталог: таби, сортування, сітка карток, пагінація ===== -->
+        <div class="products__content reveal">
+
+          <div class="products__toolbar">
+            <ul class="products__tabs" id="productTabs">
+              <li class="is-active" data-tab="all">All Plants</li>
+              <li data-tab="new">New Arrivals</li>
+              <li data-tab="sale">Sale</li>
+            </ul>
+
+            <div class="products__sort" id="sortDropdown">
+              <button class="products__sort-btn" type="button" id="sortButton">Short by: <span id="sortValue">Default sorting</span></button>
+              <ul class="products__sort-menu" id="sortMenu">
+                <li data-value="Default sorting">Default sorting</li>
+                <li data-value="Price: Low to High">Price: Low to High</li>
+                <li data-value="Price: High to Low">Price: High to Low</li>
+                <li data-value="Name: A–Z">Name: A–Z</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="products__grid" id="productsGrid">
+
+            <div class="product-card" data-tab="all new">
+              <div class="product-card__image">
+                <img src="картинки/product-barberton-daisy.png" alt="Barberton Daisy">
+                <div class="product-card__actions">
+                  <button class="product-card__action" type="button" data-action="cart" aria-label="Додати в кошик"><span class="icon icon--cart" aria-hidden="true"></span></button>
+                  <button class="product-card__action" type="button" data-action="wishlist" aria-label="До обраного"><span class="icon icon--heart" aria-hidden="true"></span></button>
+                  <button class="product-card__action" type="button" data-action="view" aria-label="Швидкий перегляд"><span class="icon icon--search" aria-hidden="true"></span></button>
+                </div>
+              </div>
+              <p class="product-card__title">Barberton Daisy</p>
+              <p class="product-card__price">$119.00</p>
+            </div>
+
+            <div class="product-card" data-tab="all new">
+              <div class="product-card__image">
+                <img src="картинки/product-angel-wing-begonia.png" alt="Angel Wing Begonia">
+                <div class="product-card__actions">
+                  <button class="product-card__action" type="button" data-action="cart" aria-label="Додати в кошик"><span class="icon icon--cart" aria-hidden="true"></span></button>
+                  <button class="product-card__action" type="button" data-action="wishlist" aria-label="До обраного"><span class="icon icon--heart" aria-hidden="true"></span></button>
+                  <button class="product-card__action" type="button" data-action="view" aria-label="Швидкий перегляд"><span class="icon icon--search" aria-hidden="true"></span></button>
+                </div>
+              </div>
+              <p class="product-card__title">Angel Wing Begonia</p>
+              <p class="product-card__price">$169.00</p>
+            </div>
+
+            <div class="product-card" data-tab="all sale">
+              <div class="product-card__image">
+                <span class="product-card__badge">13% OFF</span>
+                <img src="картинки/product-african-violet.png" alt="African Violet">
+                <div class="product-card__actions">
+                  <button class="product-card__action" type="button" data-action="cart" aria-label="Додати в кошик"><span class="icon icon--cart" aria-hidden="true"></span></button>
+                  <button class="product-card__action" type="button" data-action="wishlist" aria-label="До обраного"><span class="icon icon--heart" aria-hidden="true"></span></button>
+                  <button class="product-card__action" type="button" data-action="view" aria-label="Швидкий перегляд"><span class="icon icon--search" aria-hidden="true"></span></button>
+                </div>
+              </div>
+              <p class="product-card__title">African Violet</p>
+              <p class="product-card__price"><span class="product-card__price-current">$199.00</span> <span class="product-card__price-old">$229.00</span></p>
+            </div>
+
+            <div class="product-card" data-tab="all">
+              <div class="product-card__image">
+                <img src="картинки/product-beach-spider-lily.png" alt="Beach Spider Lily">
+                <div class="product-card__actions">
+                  <button class="product-card__action" type="button" data-action="cart" aria-label="Додати в кошик"><span class="icon icon--cart" aria-hidden="true"></span></button>
+                  <button class="product-card__action" type="button" data-action="wishlist" aria-label="До обраного"><span class="icon icon--heart" aria-hidden="true"></span></button>
+                  <button class="product-card__action" type="button" data-action="view" aria-label="Швидкий перегляд"><span class="icon icon--search" aria-hidden="true"></span></button>
+                </div>
+              </div>
+              <p class="product-card__title">Beach Spider Lily</p>
+              <p class="product-card__price">$129.00</p>
+            </div>
+
+            <div class="product-card" data-tab="all new">
+              <div class="product-card__image">
+                <img src="картинки/product-blushing-bromeliad.png" alt="Blushing Bromeliad">
+                <div class="product-card__actions">
+                  <button class="product-card__action" type="button" data-action="cart" aria-label="Додати в кошик"><span class="icon icon--cart" aria-hidden="true"></span></button>
+                  <button class="product-card__action" type="button" data-action="wishlist" aria-label="До обраного"><span class="icon icon--heart" aria-hidden="true"></span></button>
+                  <button class="product-card__action" type="button" data-action="view" aria-label="Швидкий перегляд"><span class="icon icon--search" aria-hidden="true"></span></button>
+                </div>
+              </div>
+              <p class="product-card__title">Blushing Bromeliad</p>
+              <p class="product-card__price">$139.00</p>
+            </div>
+
+            <div class="product-card" data-tab="all">
+              <div class="product-card__image">
+                <img src="картинки/product-aluminum-plant.png" alt="Aluminum Plant">
+                <div class="product-card__actions">
+                  <button class="product-card__action" type="button" data-action="cart" aria-label="Додати в кошик"><span class="icon icon--cart" aria-hidden="true"></span></button>
+                  <button class="product-card__action" type="button" data-action="wishlist" aria-label="До обраного"><span class="icon icon--heart" aria-hidden="true"></span></button>
+                  <button class="product-card__action" type="button" data-action="view" aria-label="Швидкий перегляд"><span class="icon icon--search" aria-hidden="true"></span></button>
+                </div>
+              </div>
+              <p class="product-card__title">Aluminum Plant</p>
+              <p class="product-card__price">$179.00</p>
+            </div>
+
+            <div class="product-card" data-tab="all sale">
+              <div class="product-card__image">
+                <img src="картинки/product-birds-nest-fern.png" alt="Bird's Nest Fern">
+                <div class="product-card__actions">
+                  <button class="product-card__action" type="button" data-action="cart" aria-label="Додати в кошик"><span class="icon icon--cart" aria-hidden="true"></span></button>
+                  <button class="product-card__action" type="button" data-action="wishlist" aria-label="До обраного"><span class="icon icon--heart" aria-hidden="true"></span></button>
+                  <button class="product-card__action" type="button" data-action="view" aria-label="Швидкий перегляд"><span class="icon icon--search" aria-hidden="true"></span></button>
+                </div>
+              </div>
+              <p class="product-card__title">Bird's Nest Fern</p>
+              <p class="product-card__price">$99.00</p>
+            </div>
+
+            <div class="product-card" data-tab="all">
+              <div class="product-card__image">
+                <img src="картинки/product-broadleaf-lady-palm.png" alt="Broadleaf Lady Palm">
+                <div class="product-card__actions">
+                  <button class="product-card__action" type="button" data-action="cart" aria-label="Додати в кошик"><span class="icon icon--cart" aria-hidden="true"></span></button>
+                  <button class="product-card__action" type="button" data-action="wishlist" aria-label="До обраного"><span class="icon icon--heart" aria-hidden="true"></span></button>
+                  <button class="product-card__action" type="button" data-action="view" aria-label="Швидкий перегляд"><span class="icon icon--search" aria-hidden="true"></span></button>
+                </div>
+              </div>
+              <p class="product-card__title">Broadleaf Lady Palm</p>
+              <p class="product-card__price">$59.00</p>
+            </div>
+
+            <div class="product-card" data-tab="all sale">
+              <div class="product-card__image">
+                <img src="картинки/product-chinese-evergreen.png" alt="Chinese Evergreen">
+                <div class="product-card__actions">
+                  <button class="product-card__action" type="button" data-action="cart" aria-label="Додати в кошик"><span class="icon icon--cart" aria-hidden="true"></span></button>
+                  <button class="product-card__action" type="button" data-action="wishlist" aria-label="До обраного"><span class="icon icon--heart" aria-hidden="true"></span></button>
+                  <button class="product-card__action" type="button" data-action="view" aria-label="Швидкий перегляд"><span class="icon icon--search" aria-hidden="true"></span></button>
+                </div>
+              </div>
+              <p class="product-card__title">Chinese Evergreen</p>
+              <p class="product-card__price">$39.00</p>
+            </div>
+
+          </div>
+
+          <ul class="pagination">
+            <li class="pagination__item is-active">1</li>
+            <li class="pagination__item">2</li>
+            <li class="pagination__item">3</li>
+            <li class="pagination__item">4</li>
+            <li class="pagination__item">›</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== ПРОМО-БЛОКИ ===================== -->
+  <section class="promo">
+    <div class="container">
+      <div class="promo__grid">
+
+        <div class="promo-card reveal">
+          <img class="promo-card__image" src="image/promo planet 1.png" alt="Summer Cactus & Succulents">
+          <div class="promo-card__content">
+            <h3 class="promo-card__title">Summer Cactus<br>&amp; Succulents</h3>
+            <p class="promo-card__text">We are an online plant shop offering a wide range of cheap and trendy plants</p>
+            <a class="btn-find-more" href="#products">Find More <span class="icon icon--arrow-right" aria-hidden="true"></span></a>
+          </div>
+        </div>
+
+        <div class="promo-card reveal">
+          <img class="promo-card__image" src="image/promo planet 2.png" alt="Styling Trends & Much More">
+          <div class="promo-card__content">
+            <h3 class="promo-card__title">Styling Trends<br>&amp; Much More</h3>
+            <p class="promo-card__text">We are an online plant shop offering a wide range of cheap and trendy plants</p>
+            <a class="btn-find-more" href="#products">Find More <span class="icon icon--arrow-right" aria-hidden="true"></span></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== БЛОГ ===================== -->
+  <section class="blog">
+    <div class="container">
+
+      <div class="blog__header reveal">
+        <h2 class="blog__title">Our Blog Posts</h2>
+        <p class="blog__subtitle">We are an online plant shop offering a wide range of cheap and trendy plants.</p>
+      </div>
+
+      <div class="blog__grid">
+
+        <article class="blog-card reveal">
+          <img class="blog-card__image" src="картинки/blog-cactus-care-tips.png" alt="Cactus &amp; Succulent Care Tips">
+          <p class="blog-card__meta">September 12  I  Read in 6 minutes</p>
+          <h3 class="blog-card__title">Cactus &amp; Succulent<br>Care Tips</h3>
+          <p class="blog-card__text">Cacti are succulents are easy care plants for any home or patio.</p>
+          <a class="blog-card__link" href="#">Read More <span class="icon icon--arrow-right" aria-hidden="true"></span></a>
+        </article>
+
+        <article class="blog-card reveal">
+          <img class="blog-card__image" src="картинки/blog-top-10-succulents.png" alt="Top 10 Succulents for Your Home">
+          <p class="blog-card__meta">September 13  I  Read in 2 minutes</p>
+          <h3 class="blog-card__title">Top 10 Succulents for<br>Your Home</h3>
+          <p class="blog-card__text">Best in hanging baskets. Prefers medium to high light.</p>
+          <a class="blog-card__link" href="#">Read More <span class="icon icon--arrow-right" aria-hidden="true"></span></a>
+        </article>
+
+        <article class="blog-card reveal">
+          <img class="blog-card__image" src="картинки/blog-cacti-succulent-care-tips-2.png" alt="Cacti &amp; Succulent Care Tips">
+          <p class="blog-card__meta">September 15  I  Read in 3 minutes</p>
+          <h3 class="blog-card__title">Cacti &amp; Succulent<br>Care Tips</h3>
+          <p class="blog-card__text">Cacti and succulents thrive in containers and because most are..</p>
+          <a class="blog-card__link" href="#">Read More <span class="icon icon--arrow-right" aria-hidden="true"></span></a>
+        </article>
+
+        <article class="blog-card reveal">
+          <img class="blog-card__image" src="картинки/blog-best-houseplants.png" alt="Best Houseplants Room By Room">
+          <p class="blog-card__meta">September 15  I  Read in 2 minutes</p>
+          <h3 class="blog-card__title">Best Houseplants<br>Room By Room</h3>
+          <p class="blog-card__text">The benefits of houseplants are endless. In addition to..</p>
+          <a class="blog-card__link" href="#">Read More <span class="icon icon--arrow-right" aria-hidden="true"></span></a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+
+    <!-- ---- Переваги + підписка на розсилку ---- -->
+    <div class="footer__top">
+      <div class="container">
+        <div class="footer__top-inner reveal">
+
+          <div class="feature">
+            <img class="feature__icon" src="image/ananas.png" alt="">
+            <div>
+              <h4 class="feature__title">Garden Care</h4>
+              <p class="feature__text">We are an online plant shop offering a wide range of cheap and trendy plants.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <img class="feature__icon" src="image/cactus.png" alt="">
+            <div>
+              <h4 class="feature__title">Plant Renovation</h4>
+              <p class="feature__text">We are an online plant shop offering a wide range of cheap and trendy plants.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <img class="feature__icon" src="image/leyka.png" alt="">
+            <div>
+              <h4 class="feature__title">Watering Garden</h4>
+              <p class="feature__text">We are an online plant shop offering a wide range of cheap and trendy plants.</p>
+            </div>
+          </div>
+
+          <div class="newsletter">
+            <h4 class="newsletter__title">Would you like to join newsletters?</h4>
+            <form class="newsletter__form" id="newsletterForm">
+              <input class="newsletter__input" type="email" placeholder="enter your email address..." required id="newsletterInput">
+              <button class="newsletter__btn" type="submit">Join</button>
+            </form>
+            <p class="newsletter__note">We usually post offers and challenges in newsletter. We're your online houseplant destination. We offer a wide range of houseplants and accessories shipped directly from our (green)house to yours!</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- Контактна смуга ---- -->
+    <div class="footer__contact">
+      <div class="container">
+        <div class="footer__contact-inner">
+          <span class="footer__logo">
+            <img src="image/logo-vecror.png" alt="GreenShop">
+            <p>greenshop</p>
+          </span>    
+          <p class="footer__contact-item"><img src="image/Location.png"/>70 West Buckingham Ave, Farmingdale, NY 11735</p>
+          <p class="footer__contact-item"><img src="image/Message.png"/>contact@greenshop.com</p>
+          <p class="footer__contact-item"><img src="image/Calling.png"/>+88 01911 717 490</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- Основна частина футера ---- -->
+    <div class="footer__main">
+      <div class="container">
+        <div class="footer__main-inner">
+
+          <div class="footer__col">
+            <h4 class="footer__col-title">My Account</h4>
+            <ul class="footer__list">
+              <li><a href="#">My Account</a></li>
+              <li><a href="#">Our stores</a></li>
+              <li><a href="#">Contact us</a></li>
+              <li><a href="#">Career</a></li>
+              <li><a href="#">Specials</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h4 class="footer__col-title">Help &amp; Guide</h4>
+            <ul class="footer__list">
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">How to Buy</a></li>
+              <li><a href="#">Shipping &amp; Delivery</a></li>
+              <li><a href="#">Product Policy</a></li>
+              <li><a href="#">How to Return</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h4 class="footer__col-title">Categories</h4>
+            <ul class="footer__list">
+              <li><a href="#">House Plants</a></li>
+              <li><a href="#">Potter Plants</a></li>
+              <li><a href="#">Seeds</a></li>
+              <li><a href="#">Small Plants</a></li>
+              <li><a href="#">Accessories</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h4 class="footer__col-title">Social Media</h4>
+            <div class="footer__social">
+              <a href="#"><img src="image/Facebook.png" alt="Facebook" class="footer-social-icon"></a>
+              <a href="#"><img src="image/Instagram.png" alt="Instagram" class="footer-social-icon"></a>
+              <a href="#"><img src="image/Twitter.png" alt="Twitter" class="footer-social-icon"></a>
+              <a href="#"><img src="image/Linkedin.png" alt="LinkedIn" class="footer-social-icon"></a>
+            </div>
+
+            <h4 class="footer__col-title footer__col-title--payments">We accept</h4>
+            <div class="footer__payments">
+              <img src="картинки/icon-paypal.png" alt="PayPal">
+              <span class="payment-badge">MASTERCARD</span>
+              <span class="payment-badge">VISA</span>
+              <span class="payment-badge">AMEX</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- Копірайт ---- -->
+    <div class="footer__bottom">
+      <p>© 2021 GreenShop. All Rights Reserved.</p>
+    </div>
+
+  </footer>
+
+  <!-- ===================== ПЛАВАЮЧІ UI-ЕЛЕМЕНТИ ===================== -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Нагору">↑</button>
+  <div class="toast" id="toast"></div>
+
+  <script src="скрипти/preloader.js"></script>
+  <script src="скрипти/script.js"></script>
+
+</body>
+</html>

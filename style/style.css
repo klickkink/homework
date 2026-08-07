@@ -1,0 +1,1552 @@
+/* ===== Локальні шрифти (папка fonts) ===== */
+@font-face {
+  font-family: 'Poppins';
+  src: url('../fonts/Poppins-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('../fonts/Poppins-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('../fonts/Poppins-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('../fonts/Poppins-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('../fonts/Poppins-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== Обнулення стандартних стилів браузера ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* padding і border тепер входять у ширину/висоту елемента,
+                              а не додаються до неї */
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 400;
+  color: #2b2b2b;
+  font-size: 16px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ===== Система іконок на CSS mask =====
+   SVG, підключений через <img>, не бачить currentColor з CSS — колір
+   лишався б завжди чорним. Тому для дрібних службових іконок (пошук,
+   кошик, серце, стрілка), яким потрібно міняти колір при :hover через
+   CSS/анімацію, використовуємо mask-image: сам файл лише задає ФОРМУ,
+   а колір бере background-color: currentColor від батьківського елемента. */
+.icon {
+  display: inline-block;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.icon--search {
+  -webkit-mask-image: url('/image/search-vector.png');
+  mask-image: url('/image/search-vector.png');
+}
+
+.icon--cart {
+  -webkit-mask-image: url('/image/cart-vector.png');
+  mask-image: url('/image/cart-vector.png');
+}
+
+.icon--heart {
+  -webkit-mask-image: url('../картинки/icon-heart.svg');
+  mask-image: url('../картинки/icon-heart.svg');
+}
+
+.icon--arrow-right {
+  -webkit-mask-image: url('../картинки/icon-arrow-right.svg');
+  mask-image: url('../картинки/icon-arrow-right.svg');
+}
+
+/* ===== Центральний контейнер сайту =====
+   Тримає весь контент по центру екрана та не дає блокам "розповзатись"
+   на дуже широких моніторах. Це MARGIN (зовнішній відступ) — він
+   центрує сам блок відносно сторінки. */
+.container {
+  max-width: 1200px;
+  margin: 0 auto; /* центрування контейнера по горизонталі */
+  padding: 0 20px; /* PADDING — внутрішній відступ, щоб контент не "прилипав"
+                       до країв екрана на вузьких вікнах */
+}
+
+/* ===================== HEADER ===================== */
+.header {
+  border-bottom: 1px solid #ececec;
+  padding-top: 24px;
+  padding-bottom: 24px; /* внутрішній відступ шапки зверху/знизу */
+}
+
+/* Flexbox для шапки:
+   justify-content: space-between — розводить 3 блоки (лого / меню / права частина)
+   по горизонталі до країв контейнера;
+   align-items: center — центрує ці блоки по вертикалі відносно одне одного,
+   навіть якщо вони різної висоти (лого, меню, кнопка+аватар). */
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo__link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-transform: uppercase;
+  font-size: 20px;
+  color: #46A358;
+  font-weight: bold;
+}
+
+.logo__img {
+  height: 34px; /* висота фіксована, ширина підлаштовується сама (auto) */
+  width: auto;
+}
+
+/* Пункти меню — теж сусідні елементи в ряд, тому сам <ul> робимо flex-контейнером
+   замість того, щоб кожному <li> вручну виставляти inline-block + margin */
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: 50px; /* рівномірний зовнішній відступ між пунктами меню */
+}
+
+.nav__item {
+  padding-bottom: 20px; /* внутрішній відступ під текстом для лінії-підкреслення */
+  font-size: 15px;
+  color: #4a4a4a;
+  position: relative;
+}
+
+.nav__item--active {
+  color: #1c1c1c;
+  font-weight: 600;
+}
+
+.nav__item--active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #4CAF50;
+}
+
+/* Права частина шапки: іконки пошуку/кошика + кнопка Login */
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: 30px; 
+}
+
+.icon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: none;
+  border: none;
+  color: #2b2b2b;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.icon-btn .icon {
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+}
+
+.icon-btn:hover {
+  color: #4CAF50;
+
+}
+
+/* Бейдж-лічильник кошика — число рахує JavaScript (скрипти/script.js) */
+.icon-btn__badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 50%;
+  background-color: #4CAF50;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); /* пружна анімація при додаванні товару */
+}
+
+.icon-btn__badge.is-bumped {
+  transform: scale(1.4);
+}
+
+.btn-login {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background-color: #4CAF50;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 22px; /* внутрішні відступи кнопки — формують її розмір */
+  border-radius: 6px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-login:hover {
+  background-color: #3d9440;
+}
+
+/* ===================== HERO (перший розділ) ===================== */
+.hero {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+/* Flexbox замість inline-block: текстовий блок і картинка стоять поруч,
+   align-items: center вирівнює їх по вертикальному центру одне відносно одного. */
+.hero__inner {
+  min-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #F5F5F580;
+  border-radius: 12px;
+  padding: 70px 60px; /* внутрішні відступи всередині сірого блока розділу */
+}
+
+.hero__content {
+  flex: 1 1 50%; /* блок гнучкий, базово займає ~50% ширини */
+  min-width: 0; /* дозволяє тексту коректно стискатись у flex-контейнері */
+}
+
+.hero__eyebrow {
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: #000;
+  text-transform: uppercase;
+  margin-bottom: 14px; /* зовнішній відступ до заголовка */
+}
+
+.hero__title {
+  font-size: 70px;
+  font-weight: 1000;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #262626;
+  margin-bottom: 22px; /* зовнішній відступ до тексту-опису */
+}
+
+.hero__title span {
+  color: #4CAF50;
+}
+
+.hero__text {
+  font-size: 14px;
+  line-height: 24px;
+  color: #727272;
+  margin-bottom: 34px; /* зовнішній відступ до кнопки */
+}
+
+.btn-shop {
+  display: inline-flex;
+  align-items: center;
+  background-color: #4CAF50;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  padding: 11px 27px; /* внутрішні відступи кнопки */
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.hero__image {
+  flex: 1 1 50%;
+  display: flex;
+  justify-content: center;
+}
+
+.hero__image img {
+  width: 100%;
+  max-width: 460px;
+}
+
+/* ===================== PRODUCTS / ДРУГИЙ РОЗДІЛ ===================== */
+.products {
+  padding-top: 50px;
+  padding-bottom: 70px;
+}
+
+.products__header {
+  margin-bottom: 34px; /* зовнішній відступ від заголовка розділу до сітки карток */
+  text-align: center;
+}
+
+.products__title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #262626;
+}
+
+.products__title span {
+  color: #4CAF50;
+}
+
+/* ---- Двоколонковий layout розділу: сайдбар + контент каталогу ---- */
+.products__layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.sidebar {
+  flex: 0 0 240px;
+  width: 240px;
+}
+
+.sidebar__block {
+  margin-bottom: 36px; /* зовнішній відступ між блоками сайдбару */
+  padding-bottom: 28px;
+  border-bottom: 1px solid #ececec;
+}
+
+.sidebar__title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #262626;
+  margin-bottom: 18px; /* відступ від заголовка блоку до списку чекбоксів */
+}
+
+.checkbox-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Кастомний чекбокс =====
+   Справжній <input type="checkbox"> залишається в DOM і зберігає
+   доступність/семантику, але візуально прихований (opacity:0).
+   Замість нього показуємо .checkbox-box, стан якого керується
+   через сусідні CSS-селектори (:checked + / :checked ~). */
+.custom-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  margin-bottom: 16px; /* зовнішній відступ між пунктами списку */
+  font-size: 14px;
+  color: #6a6a6a;
+  user-select: none;
+}
+
+.custom-checkbox:last-child {
+  margin-bottom: 0;
+}
+
+.custom-checkbox input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0; /* прибираємо стандартний вигляд, але лишаємо клікабельність/фокус */
+}
+
+.checkbox-box {
+  position: relative;
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid #d8d8d8;
+  border-radius: 4px;
+  background-color: #ffffff;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.checkbox-box::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+/* стан "позначено": фарбуємо квадрат, показуємо галочку і
+   програємо невелику анімацію "пружного" з'явлення */
+.custom-checkbox input:checked + .checkbox-box {
+  background-color: #4CAF50;
+  border-color: #4CAF50;
+  animation: checkboxPop 0.25s ease;
+}
+
+.custom-checkbox input:checked + .checkbox-box::after {
+  opacity: 1;
+}
+
+.custom-checkbox input:focus-visible + .checkbox-box {
+  outline: 2px solid #a9d9ad;
+  outline-offset: 2px;
+}
+
+@keyframes checkboxPop {
+  0% {
+    transform: scale(0.8);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.custom-checkbox__label {
+  flex-grow: 1;
+  transition: color 0.2s ease;
+}
+
+.custom-checkbox input:checked ~ .custom-checkbox__label {
+  color: #2f8f3e;
+  font-weight: 600;
+}
+
+.custom-checkbox__count {
+  color: #a9a9a9;
+  font-size: 13px;
+}
+
+/* ---- Основний контент каталогу: таби, сортування, сітка, пагінація ---- */
+.products__content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.products__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px; /* відступ від панелі табів/сортування до сітки карток */
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ececec;
+}
+
+.products__tabs {
+  display: flex;
+  gap: 28px;
+}
+
+.products__tabs li {
+  font-size: 15px;
+  color: #8a8a8a;
+  padding-bottom: 16px;
+  margin-bottom: -17px; /* компенсує border-bottom батьківського тулбару під лінію активного табу */
+  border-bottom: 2px solid transparent;
+}
+
+.products__tabs li.is-active {
+  color: #4CAF50;
+  font-weight: 600;
+  border-bottom-color: #4CAF50;
+}
+
+.products__sort {
+  font-size: 14px;
+  color: #6a6a6a;
+}
+
+.products__sort span {
+  color: #262626;
+  font-weight: 500;
+}
+
+/* ---- Пагінація ---- */
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 44px; /* відступ від сітки карток до пагінації */
+}
+
+.pagination__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  border: 1px solid #e6e6e6;
+  font-size: 14px;
+  color: #6a6a6a;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.pagination__item.is-active,
+.pagination__item:hover {
+  background-color: #4CAF50;
+  border-color: #4CAF50;
+  color: #ffffff;
+}
+
+/* ---- Банер Super Sale в сайдбарі ---- */
+.sidebar__banner {
+  background: none;
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sidebar__banner:hover {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar__banner img {
+  width: 100%;
+  display: block;
+}
+
+/* ---- Ціновий діапазон (двосторонній range-слайдер, керується JS) ---- */
+.price-slider {
+  position: relative;
+  height: 18px;
+  margin-bottom: 12px;
+}
+
+.price-slider__track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: #e4e4e4;
+  border-radius: 2px;
+  transform: translateY(-50%);
+}
+
+.price-slider__range {
+  position: absolute;
+  height: 100%;
+  background-color: #4CAF50;
+  border-radius: 2px;
+  /* left/right встановлює JS у відсотках залежно від значень повзунків */
+}
+
+/* Два накладені один на одного нативні range input — стандартна техніка
+   подвійного слайдера: кожен керує своїм краєм діапазону */
+.price-slider__input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.price-slider__input::-webkit-slider-thumb {
+  pointer-events: auto;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 3px solid #4CAF50;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.price-slider__input::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.price-slider__input::-moz-range-thumb {
+  pointer-events: auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 3px solid #4CAF50;
+  cursor: pointer;
+}
+
+.price-slider__value {
+  font-size: 13px;
+  color: #6a6a6a;
+  margin-bottom: 16px;
+}
+
+.btn-filter {
+  background-color: #4CAF50;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 26px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-filter:hover {
+  background-color: #3d9440;
+  transform: translateY(-1px);
+}
+
+/* ---- Дропдаун сортування ---- */
+.products__sort {
+  position: relative;
+}
+
+.products__sort-btn {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  color: #6a6a6a;
+  cursor: pointer;
+}
+
+.products__sort-btn span {
+  color: #262626;
+  font-weight: 500;
+}
+
+.products__sort-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 190px;
+  background-color: #ffffff;
+  border: 1px solid #ececec;
+  border-radius: 8px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+  padding: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  z-index: 20;
+}
+
+.products__sort.is-open .products__sort-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.products__sort-menu li {
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #6a6a6a;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.products__sort-menu li:hover,
+.products__sort-menu li.is-active {
+  background-color: #f0f7f0;
+  color: #2f8f3e;
+}
+
+/* ---- Картка товару: значок знижки + іконки швидких дій ---- */
+.product-card__image {
+  position: relative;
+}
+
+.product-card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  background-color: #4CAF50;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 4px;
+}
+
+.product-card__price-current {
+  color: #4CAF50;
+}
+
+.product-card__price-old {
+  color: #b7b7b7;
+  text-decoration: line-through;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* Іконки cart/heart/search з'являються при наведенні на картку
+   (плавно "виїжджають" знизу — transform + opacity) */
+.product-card__actions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.product-card__image:hover .product-card__actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-card__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  background-color: #ffffff;
+  border: none;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+  color: #2b2b2b;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.product-card__action .icon {
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+}
+
+.product-card__action:hover {
+  background-color: #4CAF50;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.product-card__action[data-action="wishlist"].is-active {
+  background-color: #e85c5c;
+  color: #ffffff;
+}
+
+/* ===================== ПРОМО-БЛОКИ ===================== */
+.promo {
+  padding-bottom: 70px;
+}
+
+.promo__grid {
+  display: flex;
+  gap: 30px;
+}
+
+.promo-card__content {
+  display: flex;
+  flex-direction: column;
+  align-items:flex-end
+}
+
+.promo-card {
+  position: relative;
+  flex: 1 1 50%;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  border-radius: 12px;
+  padding: 30px;
+  overflow: hidden;
+}
+
+.promo-card__image {
+  width: 42%;
+  flex-shrink: 0;
+}
+
+.promo-card__title, .promo-card__text {
+  text-align: end;
+}
+
+.promo-card__title {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #262626;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.promo-card__text {
+  font-size: 14px;
+  color: #6a6a6a;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.btn-find-more {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #4CAF50;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, gap 0.2s ease;
+}
+
+.btn-find-more .icon {
+  width: 12px;
+  height: 12px;
+  background-color: currentColor;
+  transition: transform 0.2s ease;
+}
+
+.btn-find-more:hover {
+  background-color: #3d9440;
+  gap: 12px;
+}
+
+.btn-find-more:hover .icon {
+  transform: translateX(3px);
+}
+
+/* ===================== БЛОГ ===================== */
+.blog {
+  padding-bottom: 70px;
+}
+
+.blog__header {
+  text-align: center;
+  max-width: 480px;
+  margin: 0 auto 40px;
+}
+
+.blog__title {
+  font-size: 30px;
+  font-weight: 700;
+  color: #262626;
+  margin-bottom: 10px;
+}
+
+.blog__subtitle {
+  font-size: 14px;
+  color: #6a6a6a;
+}
+
+.blog__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.blog-card {
+  flex: 0 0 calc((100% - 90px) / 4);
+  transition: transform 0.25s ease;
+}
+
+.blog-card:hover {
+  transform: translateY(-4px);
+}
+
+.blog-card__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.blog-card__meta {
+  font-size: 12px;
+  color: #4CAF50;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.blog-card__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #262626;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.blog-card__text {
+  font-size: 13px;
+  color: #6a6a6a;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.blog-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3D3D3D;
+}
+
+.blog-card__link .icon {
+  width: 11px;
+  height: 11px;
+  background-color: currentColor;
+  transition: transform 0.2s ease;
+}
+
+.blog-card__link:hover .icon {
+  transform: translateX(3px);
+}
+
+/* ===================== FOOTER ===================== */
+.footer {
+  background-color: #ffffff;
+  border-top: 1px solid #ececec;
+}
+
+.footer__top {
+  padding: 50px 0;
+}
+
+.footer__top-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 36px;
+}
+
+.feature {
+  flex: 1 1 220px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.feature__icon {
+  width: auto;
+  height: 96px;
+  flex-shrink: 0;
+}
+
+.feature__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #262626;
+  margin-bottom: 6px;
+}
+
+.feature__text {
+  font-size: 13px;
+  color: #8a8a8a;
+  line-height: 1.6;
+}
+
+.newsletter {
+  flex: 1 1 280px;
+}
+
+.newsletter__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #262626;
+  margin-bottom: 12px;
+}
+
+.newsletter__form {
+  display: flex;
+  margin-bottom: 14px;
+}
+
+.newsletter__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid #e2e2e2;
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.newsletter__input:focus {
+  outline: none;
+  border-color: #4CAF50;
+}
+
+.newsletter__btn {
+  flex-shrink: 0;
+  background-color: #4CAF50;
+  color: #ffffff;
+  border: none;
+  padding: 0 22px;
+  border-radius: 0 6px 6px 0;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.newsletter__btn:hover {
+  background-color: #3d9440;
+}
+
+.newsletter__note {
+  font-size: 12px;
+  color: #a0a0a0;
+  line-height: 1.6;
+  transition: opacity 0.2s ease;
+}
+
+.newsletter.is-success .newsletter__note {
+  color: #2f8f3e;
+  font-weight: 600;
+}
+
+.footer__contact {
+  background-color: #eaf5ea;
+  padding: 22px 0;
+}
+
+.footer__contact-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer__logo {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #46A358;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.footer__contact-item {
+  font-size: 13px;
+  color: #4a4a4a;
+  max-width: 176px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer__contact-item img {
+  width: fit-content;
+  height: fit-content;
+}
+
+.footer__main {
+  padding: 46px 0;
+}
+
+.footer__main-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+}
+
+.footer__col {
+  flex: 1 1 200px;
+}
+
+.footer__col-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #262626;
+  margin-bottom: 18px;
+}
+
+.footer__list li {
+  margin-bottom: 12px;
+}
+
+.footer__list a {
+  font-size: 13px;
+  color: #6a6a6a;
+  transition: color 0.2s ease;
+}
+
+.footer__list a:hover {
+  color: #4CAF50;
+}
+
+.footer__social {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 26px;
+  align-items: center;
+}
+
+.footer-social-icon {
+  border: solid 1px #46A35833;
+  padding: 7px 11px;
+  border-radius: 4px;
+  height: 30px;
+  width: 30px;
+}
+
+.footer__social img {
+  transition: transform 0.2s ease;
+  width: 100%;
+  height: 100%;
+}
+
+.footer__social a:hover img {
+  transform: translateY(-3px);
+}
+
+.footer__col-title--payments {
+  margin-bottom: 12px;
+}
+
+.footer__payments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer__payments img {
+  height: 20px;
+}
+
+.payment-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background-color: #f2f2f2;
+  color: #6a6a6a;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.footer__bottom {
+  padding: 18px 0;
+  text-align: center;
+  border-top: 1px solid #ececec;
+  font-size: 13px;
+  color: #8a8a8a;
+}
+
+/* ===================== ПЛАВАЮЧІ ЕЛЕМЕНТИ: BACK-TO-TOP, TOAST ===================== */
+.back-to-top {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 500;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background-color: #4CAF50;
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(76, 175, 80, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease, background-color 0.2s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background-color: #3d9440;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  z-index: 600;
+  background-color: #262626;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 22px;
+  border-radius: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 16px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===================== REVEAL-АНІМАЦІЯ ПРИ СКРОЛІ ===================== */
+/* JS (IntersectionObserver у скрипти/script.js) додає клас .is-visible,
+   коли блок з'являється у вʼюпорті — CSS відповідає лише за сам перехід */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sidebar.reveal.is-visible {
+  background-color: #FBFBFB;
+  padding: 14px 24px;
+  border-radius: 5px;
+}
+
+/* ===================== PRELOADER ===================== */
+/* Прелоадер керується через JavaScript (скрипти/preloader.js):
+   JS рахує прогрес завантаження від 0 до 100% і, коли він доходить
+   до кінця, додає клас .preloader--hidden / .is-visible. CSS відповідає
+   лише за те, ЯК саме відбувається перехід (transition), а сам момент
+   і швидкість зникнення керуються з JS. */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background-color: #f4f4f2;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+/* Клас додає JavaScript, коли лічильник прогресу досяг 100% */
+.preloader.preloader--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader__logo {
+  height: 34px;
+  animation: preloaderPulse 1.1s ease-in-out infinite;
+}
+
+/* Кільце, що обертається — класичний CSS-спінер:
+   прозорий круг з одним пофарбованим краєм, що крутиться через rotate().
+   Саме обертання лишається на CSS — це рівномірний нескінченний цикл,
+   для якого JS не потрібен. */
+.preloader__spinner {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 4px solid #e2ece2;
+  border-top-color: #4CAF50;
+  animation: preloaderSpin 0.9s linear infinite;
+}
+
+.preloader__text {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #8a8a8a;
+}
+
+/* Число, що "рахується" JavaScript-ом від 0% до 100% */
+.preloader__percent {
+  color: #4CAF50;
+  font-weight: 700;
+}
+
+@keyframes preloaderSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes preloaderPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.75;
+  }
+}
+
+/* Контент сторінки: прихований до старту, JS додає клас .page-reveal--visible
+   у той самий момент, коли ховає прелоадер */
+.page-reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.page-reveal.page-reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Сітка карток на flexbox: flex-wrap переносить картки на новий рядок,
+   а gap одразу задає рівні відступи і по горизонталі, і по вертикалі —
+   не потрібні хаки з margin-right + nth-child(3n), як було з inline-block */
+.products__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+/* Кожна картка товару — саме до тегу .product-card застосовано flex-властивості,
+   бо це найменший самостійний блок, який стоїть в ряд з такими самими блоками.
+   flex-basis рахує ширину з урахуванням 2 проміжків по 40px між 3 картками,
+   flex-grow: 0 і flex-shrink: 0 — щоб картки не розтягувались і не стискались
+   довільно, а трималися чіткої сітки 3 в ряд. */
+.product-card {
+  flex: 0 0 calc((100% - 80px) / 3);
+}
+
+.product-card__image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  margin-bottom: 20px; /* відступ від фото до назви */
+  background-color: #fafafa;
+  border-radius: 4px;
+}
+
+.product-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-card__title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #262626;
+  margin-bottom: 8px; /* відступ від назви до ціни */
+}
+
+.product-card__price {
+  font-size: 16px;
+  font-weight: 700;
+  color: #4CAF50;
+}
+
+.sidebar-super-sale {
+  display:inline-block;
+  width: fit-content;
+}
+
+.sidebar-super-sale img{
+  width: 100%;
+  height: 100%;
+}
+
+/* ===================== Адаптивність ===================== */
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+  }
+
+  .hero__inner {
+    flex-wrap: wrap;
+  }
+
+  .hero__content,
+  .hero__image {
+    flex: 1 1 100%;
+  }
+
+  .hero__title {
+    font-size: 32px;
+  }
+
+  .product-card {
+    flex: 0 0 calc((100% - 40px) / 2); /* по 2 картки в ряд на планшетах */
+  }
+
+  .products__layout {
+    flex-wrap: wrap;
+  }
+
+  .sidebar {
+    flex: 1 1 100%;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+
+  .sidebar.reveal.is-visible {
+    background-color: #FBFBFB;
+  }
+
+  .sidebar__block {
+    flex: 1 1 220px;
+  }
+
+  .sidebar__banner {
+    flex: 1 1 100%;
+    max-width: 320px;
+    background: none;
+    width: 100%;
+  }
+
+  .promo-card {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .promo-card__image {
+    width: 100%;
+  }
+
+  .blog-card {
+    flex: 0 0 calc((100% - 30px) / 2); /* по 2 картки в ряд на планшетах */
+  }
+}
+
+@media (max-width: 560px) {
+  .product-card {
+    flex: 0 0 100%; /* по 1 картці в ряд на телефонах */
+  }
+
+  .sidebar {
+    flex-wrap: wrap;
+  }
+
+  .sidebar__block {
+    flex: 1 1 100%;
+  }
+
+  .products__toolbar {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .promo__grid {
+    flex-direction: column;
+  }
+
+  .blog-card {
+    flex: 0 0 100%; /* по 1 картці в ряд на телефонах */
+  }
+
+  .newsletter__form {
+    flex-direction: column;
+  }
+
+  .newsletter__input {
+    border-right: 1px solid #e2e2e2;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+
+  .newsletter__btn {
+    border-radius: 6px;
+    padding: 11px 0;
+  }
+
+  .footer__logo {
+    margin-right: 0;
+    flex-basis: 100%;
+  }
+}

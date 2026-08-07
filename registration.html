@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenShop — Реєстрація</title>
+  <link rel="stylesheet" href="style/style.css">
+  <style>
+    /* Стилі, специфічні лише для сторінки реєстрації */
+    .auth {
+      padding-top: 60px;
+      padding-bottom: 60px;
+    }
+
+    .auth__box {
+      max-width: 420px;
+      margin: 0 auto; /* центрування форми в контейнері */
+      background-color: #f4f4f2;
+      border-radius: 12px;
+      padding: 50px 40px; /* внутрішні відступи форми */
+      text-align: center;
+    }
+
+    .auth__title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #262626;
+      margin-bottom: 8px;
+    }
+
+    .auth__subtitle {
+      font-size: 14px;
+      color: #6a6a6a;
+      margin-bottom: 30px;
+    }
+
+    .auth__field {
+      display: block;
+      width: 100%;
+      padding: 12px 16px; /* внутрішній відступ полів вводу */
+      margin-bottom: 16px; /* зовнішній відступ між полями */
+      border: 1px solid #dcdcdc;
+      border-radius: 6px;
+      font-size: 14px;
+      background-color: #ffffff;
+    }
+
+    .auth__submit {
+      display: inline-block;
+      width: 100%;
+      background-color: #4CAF50;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 14px 0;
+      border: none;
+      border-radius: 6px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== ПРЕЛОАДЕР ПРИ ВІДКРИТТІ СТОРІНКИ (керується JS) ===================== -->
+  <div class="preloader" id="preloader" data-duration="1000">
+    <img class="preloader__logo" src="картинки/logo.png" alt="GreenShop">
+    <div class="preloader__spinner"></div>
+    <p class="preloader__text">Завантаження <span class="preloader__percent">0%</span></p>
+  </div>
+
+  <div class="page-reveal">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header">
+    <div class="container">
+      <div class="header__inner">
+
+        <div class="logo"><a class="logo__link" href="index.html"><img class="logo__img" src="картинки/logo.png" alt="Логотип GreenShop"></a></div><nav class="nav"><ul class="nav__list"><li class="nav__item"><a href="index.html">Home</a></li><li class="nav__item"><a href="#">Shop</a></li><li class="nav__item"><a href="#">Plant Care</a></li><li class="nav__item"><a href="#">Blogs</a></li></ul></nav><div class="header__right"><button class="icon-btn" type="button" aria-label="Пошук"><span class="icon icon--search" aria-hidden="true"></span></button><button class="icon-btn icon-btn--cart" type="button" aria-label="Кошик"><span class="icon icon--cart" aria-hidden="true"></span><span class="icon-btn__badge">0</span></button><a class="btn-login" href="registration.html">Login</a></div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== ФОРМА РЕЄСТРАЦІЇ ===================== -->
+  <section class="auth">
+    <div class="container">
+      <div class="auth__box">
+        <h1 class="auth__title">Створити акаунт</h1>
+        <p class="auth__subtitle">Приєднуйтесь до GreenShop і замовляйте улюблені рослини</p>
+
+        <form>
+          <input class="auth__field" type="text" placeholder="Ваше ім'я">
+          <input class="auth__field" type="email" placeholder="Email">
+          <input class="auth__field" type="password" placeholder="Пароль">
+          <button class="auth__submit" type="submit">Зареєструватись</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <script src="скрипти/preloader.js"></script>
+
+</body>
+</html>
