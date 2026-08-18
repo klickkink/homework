@@ -1,0 +1,27 @@
+:root {
+    --font: "Montserrat", sans-serif;
+
+    --main: #323264;
+    --main-alt: #46466E;
+    --main-soft: #686887;
+
+    --accent: #F0145A;
+
+    --active: #24A3FF;
+    --active-hover: #0085FF;
+    --active-active: #006CCF;
+
+    --bg: #F5F5FA;
+    --bg-alt: #EDEDF7;
+    --text:#B3B3BA;
+    --separator: #E6E6F0;
+
+    --white: #fff;
+    --black: #000;
+
+    --gradient: linear-gradient(#323264, #323264, #A54B5F);
+    --gradient-soft: linear-gradient(#323264, #323264, #7A425E);
+    --gradient-red: linear-gradient(#F0145A, #693264);
+    --gradient-supersoft: linear-gradient(#323264, #323264, #643E72);
+    --gradient-red-text: linear-gradient(#F0145A, #EF8080);
+}
